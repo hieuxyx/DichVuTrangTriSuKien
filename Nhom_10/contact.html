@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeParty Decor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Thêm script kiểm tra đăng nhập ở đầu body -->
+    <script>
+        // Kiểm tra trạng thái đăng nhập
+        function checkLoginStatus() {
+            const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+            const userName = localStorage.getItem('userName') || 'Người dùng';
+            
+            return { isLoggedIn, userName };
+        }
+    </script>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-home"></i>
+                    HomeParty Decor
+                </a>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="services.html">Dịch Vụ</a></li>
+                    <li><a href="portfolio.html">Bộ Sưu Tập</a></li>
+                    <li><a href="booking.html">Đặt Lịch</a></li>
+                    <li><a href="about.html">Giới Thiệu</a></li>
+                    <li><a href="contact.html">Liên Hệ</a></li>
+                </ul>
+                
+                <!-- Phần nút đăng nhập/đăng ký và thông tin user -->
+                <div class="nav-buttons" id="authButtons">
+                    <!-- Nội dung sẽ được cập nhật bằng JavaScript -->
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Script để cập nhật header -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const authButtons = document.getElementById('authButtons');
+            const { isLoggedIn, userName } = checkLoginStatus();
+            
+            if (isLoggedIn) {
+                // Đã đăng nhập: hiển thị tên user và nút đăng xuất
+                authButtons.innerHTML = `
+                    <div class="user-menu">
+                        <div class="user-info">
+                            <i class="fas fa-user-circle"></i>
+                            <span class="user-name">${userName}</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="dropdown-menu">
+                            <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Hồ Sơ</a>
+                            </a>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                        </div>
+                    </div>
+                `;
+                
+                // Thêm sự kiện cho dropdown menu
+                const userMenu = document.querySelector('.user-info');
+                const dropdownMenu = document.querySelector('.dropdown-menu');
+                
+                userMenu.addEventListener('click', function(e) {
+                    dropdownMenu.classList.toggle('show');
+                    e.stopPropagation();
+                });
+                
+                // Đóng dropdown khi click bên ngoài
+                document.addEventListener('click', function() {
+                    dropdownMenu.classList.remove('show');
+                });
+                
+                // Xử lý đăng xuất
+                document.getElementById('logoutBtn')?.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    logout();
+                });
+                
+            } else {
+                // Chưa đăng nhập: hiển thị nút đăng nhập/đăng ký
+                authButtons.innerHTML = `
+                    <a href="login.html" class="btn btn-outline" style="margin-right: 10px;">Đăng Nhập</a>
+                    <a href="register.html" class="btn">Đăng Ký</a>
+                `;
+            }
+        });
+        
+        function logout() {
+            if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+                // Xóa thông tin đăng nhập
+                localStorage.removeItem('userLoggedIn');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('userId');
+                
+                // Giữ rememberMe nếu có
+                const rememberMe = localStorage.getItem('rememberMe');
+                
+                // Chuyển về trang chủ
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+
+    <!-- Thêm CSS cho dropdown menu -->
+    <style>
+        .user-menu {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background-color: var(--light);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .user-info:hover {
+            background-color: #e9ecef;
+        }
+        
+        .user-info i:first-child {
+            font-size: 20px;
+            color: var(--primary);
+        }
+        
+        .user-name {
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 200px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+            margin-top: 10px;
+            display: none;
+            z-index: 1000;
+        }
+        
+        .dropdown-menu.show {
+            display: block;
+        }
+        
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .dropdown-menu a:hover {
+            background-color: var(--light);
+        }
+        
+        .dropdown-menu hr {
+            margin: 8px 0;
+            border: none;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .dropdown-menu i {
+            width: 20px;
+            text-align: center;
+            color: var(--gray);
+        }
+        
+        @media (max-width: 768px) {
+            .user-info .user-name {
+                display: none;
+            }
+            
+            .dropdown-menu {
+                right: -20px;
+            }
+        }
+    </style>
+
+    <section class="hero" style="height: 40vh; background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Liên Hệ Với Chúng Tôi</h1>
+                <p>Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" style="padding: 80px 0;">
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2 style="margin-bottom: 30px; color: var(--dark);">Thông Tin Liên Hệ</h2>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Địa chỉ</h4>
+                            <p>123 Đường ABC, Phường XYZ, Quận 1, TP.Hồ Chí Minh</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>Hotline</h4>
+                            <p>0909 123 456</p>
+                            <p style="color: var(--gray); font-size: 0.9rem;">(8:00 - 22:00 hàng ngày)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@homepartydecor.com</p>
+                            <p>support@homepartydecor.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>Giờ làm việc</h4>
+                            <p>Thứ 2 - Thứ 7: 8:00 - 22:00</p>
+                            <p>Chủ nhật: 8:00 - 20:00</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 40px;">
+                        <h4 style="margin-bottom: 20px;">Mạng xã hội</h4>
+                        <div class="social-icons">
+                            <a href="#" style="background-color: #3b5998;">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" style="background-color: #E4405F;">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" style="background-color: #000000;">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                            <a href="#" style="background-color: #CD201F;">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="#" style="background-color: #0A66C2;">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-container" style="max-width: none; margin: 0;">
+                    <div class="form-header">
+                        <h1><i class="fas fa-paper-plane"></i> Gửi Tin Nhắn</h1>
+                        <p>Điền thông tin để chúng tôi có thể hỗ trợ bạn tốt nhất</p>
+                    </div>
+                    
+                    <form id="contactForm" class="form-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">Họ và tên *</label>
+                                <input type="text" id="contactName" class="form-control" placeholder="Nguyễn Văn A" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactPhone">Số điện thoại *</label>
+                                <input type="tel" id="contactPhone" class="form-control" placeholder="0909 123 456" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactEmail">Email *</label>
+                            <input type="email" id="contactEmail" class="form-control" placeholder="example@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactSubject">Chủ đề *</label>
+                            <select id="contactSubject" class="form-control" required>
+                                <option value="">Chọn chủ đề liên hệ</option>
+                                <option value="booking">Tư vấn đặt lịch</option>
+                                <option value="price">Hỏi về giá dịch vụ</option>
+                                <option value="design">Tư vấn thiết kế</option>
+                                <option value="complaint">Khiếu nại</option>
+                                <option value="other">Khác</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactMessage">Nội dung *</label>
+                            <textarea id="contactMessage" class="form-control" rows="6" placeholder="Xin vui lòng mô tả chi tiết yêu cầu của bạn..." required></textarea>
+                        </div>
+                        
+                        <div class="form-footer">
+                            <button type="submit" class="btn" style="width: 100%; padding: 15px; font-size: 1.1rem;">
+                                <i class="fas fa-paper-plane"></i> Gửi tin nhắn
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 0 0 60px 0;">
+        <div class="container">
+            <div class="contact-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.1234567890123!2d106.12345678901234!3d10.123456789012345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTDCsDA3JzI0LjQiTiAxMDbCsDA3JzI0LjQiRQ!5e0!3m2!1svi!2s!4v1234567890123!5m2!1svi!2s" 
+                        width="100%" 
+                        height="400" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: var(--light); padding: 60px 0;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Câu Hỏi Thường Gặp</h2>
+                <p>Những thắc mắc phổ biến của khách hàng</p>
+            </div>
+            
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="background-color: white; padding: 20px; border-radius: 10px; margin-bottom: 15px; box-shadow: var(--shadow);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                        <h4 style="margin: 0;">Thời gian trang trí mất bao lâu?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div style="margin-top: 15px; display: none;">
+                        <p>Thời gian trang trí tùy thuộc vào quy mô và độ phức tạp của sự kiện. Thông thường từ 2-4 giờ cho các gói cơ bản và 4-6 giờ cho các gói cao cấp.</p>
+                    </div>
+                </div>
+                
+                <div style="background-color: white; padding: 20px; border-radius: 10px; margin-bottom: 15px; box-shadow: var(--shadow);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                        <h4 style="margin: 0;">Có cần đặt cọc trước không?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div style="margin-top: 15px; display: none;">
+                        <p>Có, chúng tôi yêu cầu đặt cọc 30% giá trị đơn hàng để xác nhận booking. Số tiền còn lại thanh toán sau khi hoàn thành dịch vụ.</p>
+                    </div>
+                </div>
+                
+                <div style="background-color: white; padding: 20px; border-radius: 10px; margin-bottom: 15px; box-shadow: var(--shadow);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                        <h4 style="margin: 0;">Có hỗ trợ thiết kế theo ý tưởng riêng không?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div style="margin-top: 15px; display: none;">
+                        <p>Có, chúng tôi có dịch vụ thiết kế riêng theo yêu cầu. Vui lòng liên hệ trước ít nhất 7 ngày để chúng tôi có thời gian chuẩn bị.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>HomeParty Decor</h3>
+                    <p>Chuyên trang trí tiệc tại nhà với tiêu chí: Đẹp - Nhanh - Tiết kiệm.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liên hệ nhanh</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> 0762407985</li>
+                        <li><i class="fas fa-envelope"></i> info@homepartydecor.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Số 1, phố Xốm, Hà Đông, Hà Nội</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 HomeParty Decor. Tất cả các quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ toggle
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                if (answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    icon.className = 'fas fa-chevron-down';
+                } else {
+                    answer.style.display = 'block';
+                    icon.className = 'fas fa-chevron-up';
+                }
+            });
+        });
+        
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong thời gian sớm nhất.');
+            this.reset();
+        });
+    </script>
+    
+    <script src="script.js"></script>
+    
+</body>
+</html>

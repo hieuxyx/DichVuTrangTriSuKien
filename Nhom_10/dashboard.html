@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - HomeParty Decor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Dashboard Styles */
+        .dashboard {
+            padding: 40px 0;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .dashboard-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .dashboard-sidebar {
+            width: 280px;
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .dashboard-main {
+            flex: 1;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .user-profile {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 20px;
+        }
+        
+        .user-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: var(--primary);
+        }
+        
+        .user-avatar i {
+            font-size: 40px;
+        }
+        
+        .user-name {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .user-email {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        
+        .dashboard-nav {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .dashboard-nav li {
+            margin-bottom: 10px;
+        }
+        
+        .dashboard-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .dashboard-nav a:hover {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+        
+        .dashboard-nav a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .dashboard-nav a i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .badge {
+            background-color: #FF6B8B;
+            color: white;
+            border-radius: 10px;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            margin-left: auto;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .dashboard-header h2 {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+        
+        .dashboard-header span {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+        
+        .dashboard-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background-color: var(--light-gray);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tab-btn.active,
+        .tab-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .tab-btn i {
+            font-size: 1rem;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Booking Cards */
+        .booking-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .booking-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background-color: var(--light);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .booking-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .booking-date {
+            text-align: center;
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+        
+        .booking-date .day {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .booking-date .month {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-transform: uppercase;
+        }
+        
+        .booking-info {
+            flex: 1;
+        }
+        
+        .booking-info h4 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .booking-info p {
+            color: var(--gray);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .booking-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background-color: #FFF3CD;
+            color: #856404;
+        }
+        
+        .status-confirmed {
+            background-color: #D4EDDA;
+            color: #155724;
+        }
+        
+        .status-completed {
+            background-color: #D1ECF1;
+            color: #0C5460;
+        }
+        
+        .status-cancelled {
+            background-color: #F8D7DA;
+            color: #721C24;
+        }
+        
+        .service-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        /* Favorites Grid */
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .favorite-card {
+            background-color: var(--light);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .favorite-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .favorite-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        
+        .favorite-info {
+            padding: 15px;
+        }
+        
+        .favorite-info h4 {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .favorite-price {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        /* Notifications */
+        .notification-item {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .notification-title {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .notification-time {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .notification-content {
+            color: var(--gray);
+            line-height: 1.5;
+        }
+        
+        /* Empty States */
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--gray);
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .empty-state p {
+            margin-bottom: 25px;
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: var(--light);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .dashboard-sidebar {
+                width: 100%;
+                position: static;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .booking-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .booking-date {
+                align-self: center;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<!-- Thêm JavaScript cho chatbot -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // DOM Elements
+    const chatbotToggle = document.getElementById('chatbot-toggle');
+    const chatbotWindow = document.getElementById('chatbot-window');
+    const chatbotClose = document.getElementById('chatbot-close');
+    const chatbotMessages = document.getElementById('chatbot-messages');
+    const chatbotInput = document.getElementById('chatbot-input');
+    const chatbotSend = document.getElementById('chatbot-send');
+    const quickReplyBtns = document.querySelectorAll('.quick-reply-btn');
+    
+    // Initial bot message
+    setTimeout(() => {
+      addBotMessage('Xin chào! Tôi là trợ lý ảo của HomeParty Decor. Tôi có thể giúp gì cho bạn?');
+    }, 1000);
+    
+    // Toggle chatbot window
+    chatbotToggle.addEventListener('click', function() {
+      chatbotWindow.classList.toggle('active');
+    });
+    
+    // Close chatbot window
+    chatbotClose.addEventListener('click', function() {
+      chatbotWindow.classList.remove('active');
+    });
+    
+    // Send message on button click
+    chatbotSend.addEventListener('click', sendMessage);
+    
+    // Send message on Enter key
+    chatbotInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter' && chatbotInput.value.trim() !== '') {
+        sendMessage();
+      }
+    });
+    
+    // Quick reply buttons
+    quickReplyBtns.forEach(button => {
+      button.addEventListener('click', function() {
+        const question = this.getAttribute('data-question');
+        addUserMessage(question);
+        setTimeout(() => {
+          handleUserMessage(question);
+        }, 500);
+      });
+    });
+    
+    // Function to send message
+    function sendMessage() {
+      const message = chatbotInput.value.trim();
+      if (message === '') return;
+      
+      addUserMessage(message);
+      chatbotInput.value = '';
+      
+      setTimeout(() => {
+        handleUserMessage(message);
+      }, 500);
+    }
+    
+    // Function to add user message
+    function addUserMessage(text) {
+      const messageElement = document.createElement('div');
+      messageElement.classList.add('message', 'user');
+      
+      const now = new Date();
+      const timeString = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+      
+      messageElement.innerHTML = `
+        <div class="message-content">
+          ${text}
+          <div class="message-time">${timeString}</div>
+        </div>
+      `;
+      
+      chatbotMessages.appendChild(messageElement);
+      scrollToBottom();
+    }
+    
+    // Function to add bot message
+    function addBotMessage(text) {
+      const messageElement = document.createElement('div');
+      messageElement.classList.add('message', 'bot');
+      
+      const now = new Date();
+      const timeString = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+      
+      messageElement.innerHTML = `
+        <div class="message-content">
+          ${text}
+          <div class="message-time">${timeString}</div>
+        </div>
+      `;
+      
+      chatbotMessages.appendChild(messageElement);
+      scrollToBottom();
+    }
+    
+    // Function to scroll to bottom of chat
+    function scrollToBottom() {
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+    
+    // Function to handle user messages
+    function handleUserMessage(message) {
+      const lowerMessage = message.toLowerCase();
+      let response = '';
+      
+      // Keyword-based responses
+      if (lowerMessage.includes('xin chào') || lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+        response = 'Xin chào! Rất vui được hỗ trợ bạn. Bạn cần tư vấn về dịch vụ trang trí nào ạ?';
+      } 
+      else if (lowerMessage.includes('dịch vụ') || lowerMessage.includes('có gì')) {
+        response = 'Chúng tôi cung cấp các dịch vụ trang trí tiệc tại nhà: <br>🎂 Trang trí sinh nhật<br>❤️ Trang trí kỷ niệm<br>💍 Trang trí cầu hôn<br>👶 Trang trí Baby Shower<br><br>Bạn quan tâm đến dịch vụ nào?';
+      }
+      else if (lowerMessage.includes('giá') || lowerMessage.includes('bao nhiêu') || lowerMessage.includes('chi phí')) {
+        response = 'Giá dịch vụ của chúng tôi:<br>• Sinh nhật: từ 1.500.000đ<br>• Kỷ niệm: từ 2.000.000đ<br>• Cầu hôn: từ 3.500.000đ<br>• Baby Shower: từ 2.500.000đ<br><br>Chúng tôi có các combo tiết kiệm với mức giá ưu đãi. Bạn muốn tư vấn về gói nào?';
+      }
+      else if (lowerMessage.includes('đặt lịch') || lowerMessage.includes('đặt')) {
+        response = 'Bạn có thể đặt lịch trực tiếp trên website:<br>1. Vào trang "Đặt lịch"<br>2. Chọn dịch vụ và ngày<br>3. Điền thông tin liên hệ<br>4. Xác nhận đơn đặt<br><br>Hoặc gọi trực tiếp 0909 123 456 để được hỗ trợ nhanh nhất!';
+      }
+      else if (lowerMessage.includes('thời gian') || lowerMessage.includes('bao lâu')) {
+        response = 'Thời gian thi công:<br>• Chuẩn bị: 1-2 ngày trước sự kiện<br>• Trang trí tại nhà: 2-3 giờ<br>• Dọn dẹp: 1 giờ sau tiệc<br><br>Chúng tôi cam kết không ảnh hưởng đến sinh hoạt gia đình bạn!';
+      }
+      else if (lowerMessage.includes('liên hệ') || lowerMessage.includes('số điện thoại')) {
+        response = 'Thông tin liên hệ:<br>📞 Hotline: 0762407985<br>📧 Email: info@homepartydecor.com<br>📍 Địa chỉ: Số 1, Phố Xốm, Hà Đông, Hà Nội<br>🕒 Giờ làm việc: 8:00 - 22:00 hàng ngày';
+      }
+      else if (lowerMessage.includes('cảm ơn') || lowerMessage.includes('thanks')) {
+        response = 'Không có gì ạ! Nếu bạn cần thêm thông tin, đừng ngần ngại hỏi tôi nhé. Chúc bạn một ngày tốt lành! 😊';
+      }
+      else {
+        response = 'Xin lỗi, tôi chưa hiểu câu hỏi của bạn. Bạn có thể hỏi về:<br>• Dịch vụ của chúng tôi<br>• Giá cả<br>• Cách đặt lịch<br>• Thông tin liên hệ<br><br>Hoặc gọi 0909 123 456 để được tư vấn trực tiếp!';
+      }
+      
+      // Add slight delay before bot response
+      setTimeout(() => {
+        addBotMessage(response);
+      }, 800);
+    }
+    
+    // Auto-open chatbot after 10 seconds if user hasn't interacted
+    setTimeout(() => {
+      if (!localStorage.getItem('chatbotShown')) {
+        chatbotWindow.classList.add('active');
+        localStorage.setItem('chatbotShown', 'true');
+      }
+    }, 10000);
+  });
+</script>
+<body>
+    <!-- Thêm script kiểm tra đăng nhập ở đầu body -->
+    <script>
+        // Kiểm tra trạng thái đăng nhập
+        function checkLoginStatus() {
+            const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+            const userName = localStorage.getItem('userName') || 'Người dùng';
+            const userEmail = localStorage.getItem('userEmail');
+            
+            return { isLoggedIn, userName, userEmail };
+        }
+        
+        // Toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <i class="fas ${type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(toast);
+            
+            toast.style.display = 'flex';
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+        
+        // Thêm animation cho toast out
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-home"></i>
+                    HomeParty Decor
+                </a>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="services.html">Dịch Vụ</a></li>
+                    <li><a href="portfolio.html">Bộ Sưu Tập</a></li>
+                    <li><a href="booking.html">Đặt Lịch</a></li>
+                    <li><a href="about.html">Giới Thiệu</a></li>
+                    <li><a href="contact.html">Liên Hệ</a></li>
+                </ul>
+                
+                <!-- Phần nút đăng nhập/đăng ký và thông tin user -->
+                <div class="nav-buttons" id="authButtons">
+                    <!-- Nội dung sẽ được cập nhật bằng JavaScript -->
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Script để cập nhật header -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const authButtons = document.getElementById('authButtons');
+            const { isLoggedIn, userName } = checkLoginStatus();
+            
+            if (isLoggedIn) {
+                // Đã đăng nhập: hiển thị tên user và nút đăng xuất
+                authButtons.innerHTML = `
+                    <div class="user-menu">
+                        <div class="user-info">
+                            <i class="fas fa-user-circle"></i>
+                            <span class="user-name">${userName}</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="dropdown-menu">
+                            <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Hồ Sơ</a>
+                            </a>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                        </div>
+                    </div>
+                `;
+                
+                // Cập nhật số lượng yêu thích
+                updateFavoritesCount();
+                
+                // Thêm sự kiện cho dropdown menu
+                const userMenu = document.querySelector('.user-info');
+                const dropdownMenu = document.querySelector('.dropdown-menu');
+                
+                userMenu.addEventListener('click', function(e) {
+                    dropdownMenu.classList.toggle('show');
+                    e.stopPropagation();
+                });
+                
+                // Đóng dropdown khi click bên ngoài
+                document.addEventListener('click', function() {
+                    dropdownMenu.classList.remove('show');
+                });
+                
+                // Xử lý đăng xuất
+                document.getElementById('logoutBtn')?.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    logout();
+                });
+                
+            } else {
+                // Chưa đăng nhập: hiển thị nút đăng nhập/đăng ký
+                authButtons.innerHTML = `
+                    <a href="login.html?redirect=dashboard.html" class="btn btn-outline" style="margin-right: 10px;">Đăng Nhập</a>
+                    <a href="register.html" class="btn">Đăng Ký</a>
+                `;
+            }
+        });
+        
+        function logout() {
+            if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+                // Xóa thông tin đăng nhập
+                localStorage.removeItem('userLoggedIn');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('userId');
+                
+                // Giữ rememberMe nếu có
+                const rememberMe = localStorage.getItem('rememberMe');
+                
+                // Chuyển về trang chủ
+                window.location.href = 'index.html';
+            }
+        }
+        
+        function updateFavoritesCount() {
+            const userEmail = localStorage.getItem('userEmail');
+            if (!userEmail) return;
+            
+            const favorites = JSON.parse(localStorage.getItem('userFavorites') || '{}');
+            const userFavorites = favorites[userEmail] || [];
+            
+            const badge = document.getElementById('headerFavoritesCount');
+            if (badge) {
+                badge.textContent = userFavorites.length;
+            }
+            
+            const sidebarBadge = document.getElementById('favoritesBadge');
+            if (sidebarBadge) {
+                sidebarBadge.textContent = userFavorites.length;
+            }
+        }
+    </script>
+
+    <!-- Thêm CSS cho dropdown menu -->
+    <style>
+        .user-menu {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background-color: var(--light);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .user-info:hover {
+            background-color: #e9ecef;
+        }
+        
+        .user-info i:first-child {
+            font-size: 20px;
+            color: var(--primary);
+        }
+        
+        .user-name {
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 200px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+            margin-top: 10px;
+            display: none;
+            z-index: 1000;
+        }
+        
+        .dropdown-menu.show {
+            display: block;
+        }
+        
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: background-color 0.3s;
+            position: relative;
+        }
+        
+        .dropdown-menu a:hover {
+            background-color: var(--light);
+        }
+        
+        .dropdown-menu hr {
+            margin: 8px 0;
+            border: none;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .dropdown-menu i {
+            width: 20px;
+            text-align: center;
+            color: var(--gray);
+        }
+        
+        @media (max-width: 768px) {
+            .user-info .user-name {
+                display: none;
+            }
+            
+            .dropdown-menu {
+                right: -20px;
+            }
+        }
+    </style>
+
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-container">
+                <!-- Sidebar -->
+                <div class="dashboard-sidebar">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="user-name" id="sidebarUserName">Nguyễn Văn A</h3>
+                        <p class="user-email" id="sidebarUserEmail">nguyenvana@email.com</p>
+                        <button class="btn btn-outline" style="margin-top: 15px; width: 100%;" onclick="switchTab('profile')">
+                            <i class="fas fa-edit"></i> Chỉnh sửa hồ sơ
+                        </button>
+                    </div>
+                    
+                    <ul class="dashboard-nav">
+                        <li>
+                            <a href="#" class="active" data-tab="bookings" onclick="switchTab('bookings')">
+                                <i class="fas fa-calendar-alt"></i> Lịch sử đặt lịch
+                                <span class="badge" id="bookingsCount">0</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" data-tab="favorites" onclick="switchTab('favorites')">
+                                <i class="fas fa-heart"></i> Dịch vụ yêu thích
+                                <span class="badge" id="favoritesBadge">0</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" data-tab="profile" onclick="switchTab('profile')">
+                                <i class="fas fa-user-cog"></i> Thông tin cá nhân
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" data-tab="notifications" onclick="switchTab('notifications')">
+                                <i class="fas fa-bell"></i> Thông báo
+                                <span class="badge" id="notificationsCount">3</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" data-tab="settings" onclick="switchTab('settings')">
+                                <i class="fas fa-cog"></i> Cài đặt
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Main Content -->
+                <div class="dashboard-main">
+                    <div class="dashboard-header">
+                        <h2>Quản lý tài khoản</h2>
+                        <span id="booking-count">
+                            <i class="fas fa-calendar-alt"></i> <span id="bookingCount">0</span> đơn đặt lịch
+                        </span>
+                    </div>
+
+                    <!-- Stats Overview -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-number" id="confirmedBookings">0</div>
+                            <div class="stat-label">Đã xác nhận</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-number" id="pendingBookings">0</div>
+                            <div class="stat-label">Chờ xác nhận</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="stat-number" id="favoritesCount">0</div>
+                            <div class="stat-label">Yêu thích</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-number" id="totalSpent">0đ</div>
+                            <div class="stat-label">Tổng chi tiêu</div>
+                        </div>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="dashboard-tabs">
+                        <button class="tab-btn active" data-tab="bookings" onclick="switchTab('bookings')">
+                            <i class="fas fa-calendar-alt"></i> Đặt lịch
+                        </button>
+                        <button class="tab-btn" data-tab="favorites" onclick="switchTab('favorites')">
+                            <i class="fas fa-heart"></i> Yêu thích
+                        </button>
+                        <button class="tab-btn" data-tab="profile" onclick="switchTab('profile')">
+                            <i class="fas fa-user"></i> Hồ sơ
+                        </button>
+                        <button class="tab-btn" data-tab="notifications" onclick="switchTab('notifications')">
+                            <i class="fas fa-bell"></i> Thông báo
+                        </button>
+                    </div>
+
+                    <!-- Tab Content: Bookings -->
+                    <div id="bookings" class="tab-content active">
+                        <h3 style="margin-bottom: 20px;">Lịch sử đặt lịch</h3>
+                        
+                        <div class="booking-list" id="bookingListContainer">
+                            <!-- Bookings will be loaded here -->
+                        </div>
+
+                        <div style="text-align: center; margin-top: 30px;">
+                            <a href="booking.html" class="btn">
+                                <i class="fas fa-plus"></i> Đặt lịch mới
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content: Favorites -->
+                    <div id="favorites" class="tab-content">
+                        <h3 style="margin-bottom: 20px;">Dịch vụ yêu thích</h3>
+                        
+                        <div class="favorites-grid" id="favoritesContainer">
+                            <!-- Favorites will be loaded here -->
+                        </div>
+                        
+                        <div id="emptyFavorites" class="empty-state" style="display: none;">
+                            <i class="fas fa-heart"></i>
+                            <h3>Chưa có dịch vụ yêu thích</h3>
+                            <p>Hãy khám phá bộ sưu tập và thêm các dịch vụ bạn yêu thích!</p>
+                            <a href="portfolio.html" class="btn" style="margin-top: 15px;">
+                                <i class="fas fa-images"></i> Khám phá bộ sưu tập
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content: Profile -->
+                    <div id="profile" class="tab-content">
+                        <h3 style="margin-bottom: 20px;">Thông tin cá nhân</h3>
+                        
+                        <form id="profileForm" style="max-width: 600px;">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Họ và tên</label>
+                                    <input type="text" id="fullName" class="form-control" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Số điện thoại</label>
+                                    <input type="tel" id="phone" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="email" class="form-control" readonly>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Địa chỉ</label>
+                                <input type="text" id="address" class="form-control">
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Ngày sinh</label>
+                                    <input type="date" id="birthdate" class="form-control">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Giới tính</label>
+                                    <select id="gender" class="form-control">
+                                        <option value="">Chọn giới tính</option>
+                                        <option value="male">Nam</option>
+                                        <option value="female">Nữ</option>
+                                        <option value="other">Khác</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Ghi chú cá nhân</label>
+                                <textarea id="notes" class="form-control" rows="3" placeholder="Ghi chú hoặc yêu cầu đặc biệt..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn">
+                                <i class="fas fa-save"></i> Cập nhật thông tin
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Tab Content: Notifications -->
+                    <div id="notifications" class="tab-content">
+                        <h3 style="margin-bottom: 20px;">Thông báo</h3>
+                        
+                        <div id="notificationsContainer">
+                            <!-- Notifications will be loaded here -->
+                        </div>
+                        
+                        <div id="emptyNotifications" class="empty-state" style="display: none;">
+                            <i class="fas fa-bell-slash"></i>
+                            <h3>Không có thông báo</h3>
+                            <p>Tất cả thông báo của bạn sẽ xuất hiện ở đây.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab Content: Settings -->
+                    <div id="settings" class="tab-content">
+                        <h3 style="margin-bottom: 20px;">Cài đặt tài khoản</h3>
+                        
+                        <form id="settingsForm" style="max-width: 600px;">
+                            <div class="form-group">
+                                <label>Ngôn ngữ</label>
+                                <select id="language" class="form-control">
+                                    <option value="vi">Tiếng Việt</option>
+                                    <option value="en">English</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Chủ đề</label>
+                                <select id="theme" class="form-control">
+                                    <option value="light">Sáng</option>
+                                    <option value="dark">Tối</option>
+                                    <option value="auto">Tự động</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Thông báo qua email</label>
+                                <div style="display: flex; align-items: center; gap: 10px; margin-top: 5px;">
+                                    <input type="checkbox" id="emailNotifications" style="width: 18px; height: 18px;">
+                                    <label for="emailNotifications" style="margin: 0; font-weight: normal;">Nhận thông báo qua email</label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Thông báo qua SMS</label>
+                                <div style="display: flex; align-items: center; gap: 10px; margin-top: 5px;">
+                                    <input type="checkbox" id="smsNotifications" style="width: 18px; height: 18px;">
+                                    <label for="smsNotifications" style="margin: 0; font-weight: normal;">Nhận thông báo qua SMS</label>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: 30px;">
+                                <h4 style="margin-bottom: 15px;">Bảo mật</h4>
+                                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                                    <button type="button" class="btn btn-outline" onclick="changePassword()">
+                                        <i class="fas fa-key"></i> Đổi mật khẩu
+                                    </button>
+                                    <button type="button" class="btn btn-outline" onclick="exportData()">
+                                        <i class="fas fa-download"></i> Xuất dữ liệu
+                                    </button>
+                                    <button type="button" class="btn btn-outline" onclick="deleteAccount()" style="color: #dc3545;">
+                                        <i class="fas fa-trash"></i> Xóa tài khoản
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn" style="margin-top: 30px;">
+                                <i class="fas fa-save"></i> Lưu cài đặt
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 HomeParty Decor. Tất cả các quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Kiểm tra đăng nhập và load dữ liệu
+        document.addEventListener('DOMContentLoaded', function() {
+            const { isLoggedIn, userName, userEmail } = checkLoginStatus();
+            
+            if (!isLoggedIn) {
+                alert('Vui lòng đăng nhập để xem trang này!');
+                window.location.href = 'login.html?redirect=dashboard.html';
+                return;
+            }
+            
+            // Load user data
+            loadUserData();
+            
+            // Load bookings
+            loadUserBookings();
+            
+            // Load favorites
+            loadUserFavorites();
+            
+            // Load notifications
+            loadNotifications();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Update stats
+            updateStats();
+        });
+        
+        // Load user data from localStorage
+        function loadUserData() {
+            const userName = localStorage.getItem('userName') || 'Người dùng';
+            const userEmail = localStorage.getItem('userEmail') || '';
+            const userPhone = localStorage.getItem('userPhone') || '';
+            const userAddress = localStorage.getItem('userAddress') || '';
+            const userBirthdate = localStorage.getItem('userBirthdate') || '';
+            const userGender = localStorage.getItem('userGender') || '';
+            const userNotes = localStorage.getItem('userNotes') || '';
+            
+            // Update sidebar
+            document.getElementById('sidebarUserName').textContent = userName;
+            document.getElementById('sidebarUserEmail').textContent = userEmail;
+            
+            // Update profile form
+            document.getElementById('fullName').value = userName;
+            document.getElementById('email').value = userEmail;
+            document.getElementById('phone').value = userPhone;
+            document.getElementById('address').value = userAddress;
+            document.getElementById('birthdate').value = userBirthdate;
+            document.getElementById('gender').value = userGender;
+            document.getElementById('notes').value = userNotes;
+            
+            // Load settings
+            loadSettings();
+        }
+        
+        // Load user bookings
+        function loadUserBookings() {
+            const userEmail = localStorage.getItem('userEmail');
+            const allBookings = JSON.parse(localStorage.getItem('userBookings') || '[]');
+            const userBookings = allBookings.filter(b => b.customerEmail === userEmail);
+            
+            const bookingList = document.getElementById('bookingListContainer');
+            const bookingCount = document.getElementById('bookingCount');
+            
+            // Update booking count
+            if (bookingCount) {
+                bookingCount.textContent = userBookings.length;
+                document.getElementById('bookingsCount').textContent = userBookings.length;
+            }
+            
+            if (bookingList) {
+                if (userBookings.length === 0) {
+                    bookingList.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-calendar-alt"></i>
+                            <h3>Chưa có đơn đặt lịch nào</h3>
+                            <p>Bạn chưa đặt dịch vụ nào. Hãy khám phá và đặt lịch ngay!</p>
+                            <a href="booking.html" class="btn" style="margin-top: 15px;">
+                                <i class="fas fa-plus"></i> Đặt lịch ngay
+                            </a>
+                        </div>
+                    `;
+                } else {
+                    bookingList.innerHTML = userBookings.map(booking => `
+                        <div class="booking-card">
+                            <div class="booking-date">
+                                <div class="day">${new Date(booking.date).getDate()}</div>
+                                <div class="month">Th${new Date(booking.date).getMonth() + 1}</div>
+                            </div>
+                            <div class="booking-info">
+                                <h4>${getServiceName(booking.service)}</h4>
+                                <p><i class="fas fa-map-marker-alt"></i> ${booking.address || 'Địa chỉ tại nhà'}</p>
+                                <p><i class="fas fa-users"></i> ${booking.guests || '--'} khách</p>
+                                <span class="booking-status status-${booking.status}">
+                                    ${getStatusText(booking.status)}
+                                </span>
+                            </div>
+                            <div>
+                                <div class="service-price" style="text-align: right; margin-bottom: 10px;">
+                                    ${formatCurrency(booking.amount)}
+                                </div>
+                                <button class="btn btn-outline" style="padding: 8px 15px; font-size: 0.9rem;" onclick="viewBooking('${booking.id}')">
+                                    <i class="fas fa-eye"></i> Chi tiết
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+            
+            // Update stats
+            updateBookingStats(userBookings);
+        }
+        
+        // Load user favorites
+        function loadUserFavorites() {
+            const userEmail = localStorage.getItem('userEmail');
+            const favorites = JSON.parse(localStorage.getItem('userFavorites') || '{}');
+            const userFavorites = favorites[userEmail] || [];
+            
+            const portfolioData = JSON.parse(localStorage.getItem('portfolioData') || '[]');
+            const favoriteItems = portfolioData.filter(item => userFavorites.includes(item.id.toString()));
+            
+            const favoritesContainer = document.getElementById('favoritesContainer');
+            const emptyFavorites = document.getElementById('emptyFavorites');
+            
+            // Update favorites count
+            document.getElementById('favoritesCount').textContent = userFavorites.length;
+            updateFavoritesCount();
+            
+            if (favoriteItems.length === 0) {
+                favoritesContainer.style.display = 'none';
+                emptyFavorites.style.display = 'block';
+            } else {
+                favoritesContainer.style.display = 'grid';
+                emptyFavorites.style.display = 'none';
+                
+                favoritesContainer.innerHTML = favoriteItems.map(item => `
+                    <div class="favorite-card">
+                        <img src="${item.image}" alt="${item.title}" class="favorite-img">
+                        <div class="favorite-info">
+                            <h4>${item.title}</h4>
+                            <div class="favorite-price">${item.price}</div>
+                            <div style="display: flex; gap: 10px;">
+                                <button class="btn btn-outline" style="flex: 1; padding: 8px;" onclick="bookFromFavorite(${item.id})">
+                                    <i class="fas fa-calendar-alt"></i> Đặt
+                                </button>
+                                <button class="btn btn-outline" style="padding: 8px 12px; color: #FF6B8B;" onclick="removeFavorite(${item.id})">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        // Load notifications
+        function loadNotifications() {
+            const userEmail = localStorage.getItem('userEmail');
+            const notifications = JSON.parse(localStorage.getItem('userNotifications') || '[]');
+            const userNotifications = notifications.filter(n => n.userEmail === userEmail);
+            
+            const notificationsContainer = document.getElementById('notificationsContainer');
+            const emptyNotifications = document.getElementById('emptyNotifications');
+            const notificationsCount = document.getElementById('notificationsCount');
+            
+            // Update count
+            const unreadCount = userNotifications.filter(n => !n.read).length;
+            notificationsCount.textContent = unreadCount;
+            
+            if (userNotifications.length === 0) {
+                notificationsContainer.style.display = 'none';
+                emptyNotifications.style.display = 'block';
+            } else {
+                notificationsContainer.style.display = 'block';
+                emptyNotifications.style.display = 'none';
+                
+                notificationsContainer.innerHTML = userNotifications.map(notification => `
+                    <div class="notification-item ${notification.read ? '' : 'unread'}" onclick="markAsRead('${notification.id}')">
+                        <div class="notification-header">
+                            <span class="notification-title">${notification.title}</span>
+                            <span class="notification-time">${formatDate(notification.date)}</span>
+                        </div>
+                        <div class="notification-content">
+                            ${notification.message}
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        // Load settings
+        function loadSettings() {
+            const settings = JSON.parse(localStorage.getItem('userSettings') || '{}');
+            
+            document.getElementById('language').value = settings.language || 'vi';
+            document.getElementById('theme').value = settings.theme || 'light';
+            document.getElementById('emailNotifications').checked = settings.emailNotifications !== false;
+            document.getElementById('smsNotifications').checked = settings.smsNotifications || false;
+        }
+        
+        // Setup event listeners
+        function setupEventListeners() {
+            // Profile form submission
+            document.getElementById('profileForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveProfile();
+            });
+            
+            // Settings form submission
+            document.getElementById('settingsForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveSettings();
+            });
+        }
+        
+        // Save profile
+        function saveProfile() {
+            const fullName = document.getElementById('fullName').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const birthdate = document.getElementById('birthdate').value;
+            const gender = document.getElementById('gender').value;
+            const notes = document.getElementById('notes').value;
+            
+            // Validate
+            if (!fullName || !phone) {
+                showToast('Vui lòng điền đầy đủ thông tin bắt buộc', 'error');
+                return;
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('userName', fullName);
+            localStorage.setItem('userPhone', phone);
+            localStorage.setItem('userAddress', address);
+            localStorage.setItem('userBirthdate', birthdate);
+            localStorage.setItem('userGender', gender);
+            localStorage.setItem('userNotes', notes);
+            
+            // Update UI
+            document.getElementById('sidebarUserName').textContent = fullName;
+            document.querySelectorAll('.user-name').forEach(el => {
+                if (el.id !== 'sidebarUserName') {
+                    el.textContent = fullName;
+                }
+            });
+            
+            showToast('Cập nhật thông tin thành công!');
+        }
+        
+        // Save settings
+        function saveSettings() {
+            const settings = {
+                language: document.getElementById('language').value,
+                theme: document.getElementById('theme').value,
+                emailNotifications: document.getElementById('emailNotifications').checked,
+                smsNotifications: document.getElementById('smsNotifications').checked,
+                updatedAt: new Date().toISOString()
+            };
+            
+            localStorage.setItem('userSettings', JSON.stringify(settings));
+            showToast('Cài đặt đã được lưu!');
+        }
+        
+        // Switch tab
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-tab') === tabName) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Update sidebar links
+            document.querySelectorAll('.dashboard-nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-tab') === tabName) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+                if (content.id === tabName) {
+                    content.classList.add('active');
+                }
+            });
+            
+            // Load specific tab data if needed
+            if (tabName === 'favorites') {
+                loadUserFavorites();
+            } else if (tabName === 'notifications') {
+                loadNotifications();
+            }
+        }
+        
+        // Update stats
+        function updateStats() {
+            const userEmail = localStorage.getItem('userEmail');
+            const allBookings = JSON.parse(localStorage.getItem('userBookings') || '[]');
+            const userBookings = allBookings.filter(b => b.customerEmail === userEmail);
+            
+            updateBookingStats(userBookings);
+        }
+        
+        function updateBookingStats(bookings) {
+            const confirmed = bookings.filter(b => b.status === 'confirmed').length;
+            const pending = bookings.filter(b => b.status === 'pending').length;
+            const totalSpent = bookings.reduce((sum, b) => sum + (b.amount || 0), 0);
+            
+            document.getElementById('confirmedBookings').textContent = confirmed;
+            document.getElementById('pendingBookings').textContent = pending;
+            document.getElementById('totalSpent').textContent = formatCurrency(totalSpent);
+        }
+        
+        // Helper functions
+        function getServiceName(serviceCode) {
+            const services = {
+                'birthday': 'Trang trí sinh nhật',
+                'anniversary': 'Trang trí kỷ niệm',
+                'proposal': 'Trang trí cầu hôn',
+                'baby-shower': 'Trang trí Baby Shower',
+                'graduation': 'Trang trí tốt nghiệp',
+                'event': 'Sự kiện mini'
+            };
+            return services[serviceCode] || 'Dịch vụ trang trí';
+        }
+        
+        function getStatusText(status) {
+            const statuses = {
+                'pending': 'Chờ xác nhận',
+                'confirmed': 'Đã xác nhận',
+                'completed': 'Đã hoàn thành',
+                'cancelled': 'Đã hủy'
+            };
+            return statuses[status] || status;
+        }
+        
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('vi-VN', {
+                style: 'currency',
+                currency: 'VND',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('vi-VN');
+        }
+        
+        // Action functions
+        function viewBooking(bookingId) {
+            alert(`Xem chi tiết booking ${bookingId}`);
+            // Implement booking detail view
+        }
+        
+        function bookFromFavorite(itemId) {
+            // Store selected item and redirect to booking page
+            const portfolioData = JSON.parse(localStorage.getItem('portfolioData') || '[]');
+            const item = portfolioData.find(i => i.id == itemId);
+            
+            if (item) {
+                localStorage.setItem('selectedPortfolioItem', JSON.stringify(item));
+                window.location.href = 'booking.html?from=favorites';
+            }
+        }
+        
+        function removeFavorite(itemId) {
+            const userEmail = localStorage.getItem('userEmail');
+            const favorites = JSON.parse(localStorage.getItem('userFavorites') || '{}');
+            let userFavorites = favorites[userEmail] || [];
+            
+            userFavorites = userFavorites.filter(id => id !== itemId.toString());
+            favorites[userEmail] = userFavorites;
+            
+            localStorage.setItem('userFavorites', JSON.stringify(favorites));
+            loadUserFavorites();
+            showToast('Đã xóa khỏi yêu thích');
+        }
+        
+        function markAsRead(notificationId) {
+            const notifications = JSON.parse(localStorage.getItem('userNotifications') || '[]');
+            const notification = notifications.find(n => n.id === notificationId);
+            
+            if (notification && !notification.read) {
+                notification.read = true;
+                localStorage.setItem('userNotifications', JSON.stringify(notifications));
+                loadNotifications();
+            }
+        }
+        
+        function changePassword() {
+            const newPassword = prompt('Nhập mật khẩu mới:');
+            if (newPassword && newPassword.length >= 6) {
+                // In a real app, you should hash the password and update via API
+                showToast('Mật khẩu đã được thay đổi');
+            } else if (newPassword) {
+                showToast('Mật khẩu phải có ít nhất 6 ký tự', 'error');
+            }
+        }
+        
+        function exportData() {
+            const userEmail = localStorage.getItem('userEmail');
+            const userData = {
+                profile: {
+                    name: localStorage.getItem('userName'),
+                    email: userEmail,
+                    phone: localStorage.getItem('userPhone'),
+                    address: localStorage.getItem('userAddress'),
+                    birthdate: localStorage.getItem('userBirthdate'),
+                    gender: localStorage.getItem('userGender')
+                },
+                bookings: JSON.parse(localStorage.getItem('userBookings') || '[]').filter(b => b.customerEmail === userEmail),
+                favorites: JSON.parse(localStorage.getItem('userFavorites') || '{}')[userEmail] || [],
+                settings: JSON.parse(localStorage.getItem('userSettings') || '{}')
+            };
+            
+            const dataStr = JSON.stringify(userData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `homeparty-decor-data-${userEmail}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showToast('Dữ liệu đã được xuất thành công!');
+        }
+        
+        function deleteAccount() {
+            if (confirm('Bạn có chắc chắn muốn xóa tài khoản? Hành động này không thể hoàn tác.')) {
+                const userEmail = localStorage.getItem('userEmail');
+                
+                // Remove user data
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const updatedUsers = users.filter(u => u.email !== userEmail);
+                localStorage.setItem('users', JSON.stringify(updatedUsers));
+                
+                // Remove favorites
+                const favorites = JSON.parse(localStorage.getItem('userFavorites') || '{}');
+                delete favorites[userEmail];
+                localStorage.setItem('userFavorites', JSON.stringify(favorites));
+                
+                // Remove login session
+                localStorage.removeItem('userLoggedIn');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('userId');
+                localStorage.removeItem('userPhone');
+                localStorage.removeItem('userAddress');
+                localStorage.removeItem('userBirthdate');
+                localStorage.removeItem('userGender');
+                localStorage.removeItem('userNotes');
+                localStorage.removeItem('userSettings');
+                
+                // Redirect to homepage
+                alert('Tài khoản đã được xóa. Cảm ơn bạn đã sử dụng dịch vụ!');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>
